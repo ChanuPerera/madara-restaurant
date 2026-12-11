@@ -22,6 +22,26 @@
       "source": "/catering-menu/",
       "destination": "/catering/",
       "permanent": true
+    },
+    {
+      "source": "/menu/:id(alms-traditional|bana-night-dane|bday-deluxe|bday-standard|corp-exec|fun-tea-meal|wed-royal|wed-silver|party-bbq-kottu|birthday|corporate|funeral|wedding|custom|charcoal-bbq|mongolian-wok|kottu-hopper)",
+      "destination": "/catering/",
+      "permanent": true
+    },
+    {
+      "source": "/menu/:id(alms-traditional|bana-night-dane|bday-deluxe|bday-standard|corp-exec|fun-tea-meal|wed-royal|wed-silver|party-bbq-kottu|birthday|corporate|funeral|wedding|custom|charcoal-bbq|mongolian-wok|kottu-hopper)/",
+      "destination": "/catering/",
+      "permanent": true
+    },
+    {
+      "source": "/menu/:id(byob-\\d+|rice-\\d+|sig-\\d+|wok-\\d+|sea-\\d+|des-\\d+|sl-\\d+|grill-\\d+|desserts|pasta-noodle)",
+      "destination": "/menu/",
+      "permanent": true
+    },
+    {
+      "source": "/menu/:id(byob-\\d+|rice-\\d+|sig-\\d+|wok-\\d+|sea-\\d+|des-\\d+|sl-\\d+|grill-\\d+|desserts|pasta-noodle)/",
+      "destination": "/menu/",
+      "permanent": true
     }
   ],
   "headers": [
