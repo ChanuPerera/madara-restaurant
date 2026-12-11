@@ -3,11 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import OrLogo from "@/assets/orlogo-01.png";
-import HeroImg1 from "@/assets/hero/1.png";
-import HeroImg2 from "@/assets/hero/2.png";
-import HeroImg3 from "@/assets/hero/3.png";
-import HeroImg4 from "@/assets/hero/4.png";
-import HeroImg5 from "@/assets/hero/5.png";
+import HeroImg1 from "@/assets/hero/1.webp";
+import HeroImg2 from "@/assets/hero/2.webp";
+import HeroImg3 from "@/assets/hero/3.webp";
+import HeroImg4 from "@/assets/hero/4.webp";
+import HeroImg5 from "@/assets/hero/5.webp";
 import { useLanguage } from "@/context/LanguageContext";
 import { RESTAURANT_INFO } from "@/data/restaurantData";
 import { 
@@ -146,9 +146,11 @@ export default function ModernHero() {
   return (
     <section className="relative w-full min-h-[calc(100vh-80px)] bg-[#F4F3EF] text-stone-900 overflow-hidden flex flex-col justify-between pt-20 pb-12 select-none">
       
-      {/* Background Ambient Radial Glows */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-amber-400/10 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute top-10 right-10 w-[450px] h-[450px] bg-orange-400/10 rounded-full blur-[130px] pointer-events-none" />
+      {/* Background Ambient Radial Glows.
+          Radial gradients instead of huge `blur-[150px]` filters: same soft glow, but no
+          GPU filter pass (large CSS blurs are very slow on iPhones/iOS Safari). */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1100px] h-[1100px] rounded-full pointer-events-none bg-[radial-gradient(circle,rgba(251,191,36,0.10)_0%,rgba(251,191,36,0.05)_35%,transparent_70%)]" />
+      <div className="absolute -top-20 -right-20 w-[700px] h-[700px] rounded-full pointer-events-none bg-[radial-gradient(circle,rgba(251,146,60,0.10)_0%,rgba(251,146,60,0.05)_35%,transparent_70%)]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto relative z-10">
         
@@ -225,19 +227,20 @@ export default function ModernHero() {
             
             {/* Circular Plate Container */}
             <div className="relative group flex flex-col items-center justify-center">
-              {/* Soft Ambient Radial Blur */}
-              <div className="absolute inset-0 rounded-full blur-3xl transform scale-110 pointer-events-none" />
-
               {/* Perfectly Centered Circular Plate */}
               <div className={`relative w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] lg:w-[410px] lg:h-[410px] rounded-full shadow-[0_30px_75px_-15px_rgba(0,0,0,0.22)] transition-all duration-700 ease-out mx-auto ${
                 isTransitioning ? "scale-90 opacity-40 rotate-12" : "scale-100 opacity-100 rotate-0"
               }`}>
                 
                 {/* 360-Degree Continuous Slow Rotating Loop Image */}
-                <div className="w-full h-full rounded-full overflow-hidden animate-[spin_55s_linear_infinite]">
+                <div className="w-full h-full rounded-full overflow-hidden motion-safe:animate-[spin_55s_linear_infinite] will-change-transform">
                   <img
                     src={activeItem.plateImage}
                     alt={activeItem.titleEn}
+                    width={410}
+                    height={410}
+                    fetchPriority="high"
+                    decoding="async"
                     className="w-full h-full rounded-full object-cover transform scale-110"
                   />
                 </div>
@@ -278,6 +281,9 @@ export default function ModernHero() {
                     <img
                       src={item.image}
                       alt={item.titleEn}
+                      width={52}
+                      height={52}
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                     />
                   </div>

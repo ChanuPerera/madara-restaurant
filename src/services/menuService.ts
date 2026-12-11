@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { collection, doc, onSnapshot, query, where } from "firebase/firestore";
+import { collection, doc, onSnapshot, query, where } from "@/lib/firestore";
 import { db } from "@/lib/firebase";
 import { MenuItem, MENU_ITEMS } from "@/data/restaurantData";
 import { 

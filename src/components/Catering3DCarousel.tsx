@@ -147,11 +147,8 @@ export default function Catering3DCarousel({
       ) : (
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#f37b20]/15 via-[#090a0f] to-[#090a0f] pointer-events-none" />
       )}
-      <div
-        className={`ambient-glow w-[750px] h-[750px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 blur-[160px] ${
-          isLight ? "bg-[#f37b20]/10" : "bg-[#f37b20]/15"
-        }`}
-      />
+      {/* (Removed a 750px blur(160px) glow layer: the radial gradient above already gives the
+          glow, and very large CSS blurs are slow on iPhones / iOS Safari.) */}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
@@ -247,11 +244,11 @@ export default function Catering3DCarousel({
                   <img
                     src={dish.image}
                     alt={language === "si" ? dish.nameSi : dish.nameEn}
-                    className={`w-full h-full object-contain transition-all duration-300 ${
-                      isActive
-                        ? ""
-                        : "filter brightness-85 hover:brightness-105"
-                    }`}
+                    // No CSS `filter` here: filters on 3D-transformed cards are re-rasterised on
+                    // every drag frame in Safari. Back cards are already dimmed via `opacity`.
+                    className="w-full h-full object-contain"
+                    loading="lazy"
+                    decoding="async"
                     draggable={false}
                   />
 
@@ -291,7 +288,10 @@ export default function Catering3DCarousel({
                 >
                   <img
                     src={dish.image}
-                    alt="reflection"
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-[250%] object-contain transform scale-y-[-1] -translate-y-8 sm:-translate-y-12 md:-translate-y-16"
                     draggable={false}
                   />

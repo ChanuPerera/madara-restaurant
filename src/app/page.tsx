@@ -1,9 +1,13 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import { useTheme } from "@/context/ThemeContext";
 import ModernThemeHome from "@/themes/modern/ModernThemeHome";
-import ClassicThemeHome from "@/themes/classic/ClassicThemeHome";
+
+// Loaded only when the classic theme is selected, so its code is no longer shipped
+// to every visitor of the (default) modern homepage.
+const ClassicThemeHome = dynamic(() => import("@/themes/classic/ClassicThemeHome"));
 
 /**
  * HomePage

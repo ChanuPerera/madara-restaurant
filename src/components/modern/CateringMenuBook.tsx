@@ -7,9 +7,9 @@ import { useLanguage } from "@/context/LanguageContext";
 import { RESTAURANT_INFO } from "@/data/restaurantData";
 
 // Import Full A4 Cover Page Images from src/assets/menuBook
-import pg1 from "@/assets/menuBook/pg1.jpeg";
-import pg2 from "@/assets/menuBook/pg2.jpeg";
-import pg3 from "@/assets/menuBook/pg3.jpeg";
+import pg1 from "@/assets/menuBook/pg1.webp";
+import pg2 from "@/assets/menuBook/pg2.webp";
+import pg3 from "@/assets/menuBook/pg3.webp";
 
 import { 
   Volume2, 
