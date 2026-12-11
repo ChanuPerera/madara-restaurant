@@ -4,9 +4,19 @@ import { fetchMenuItemsFromFirebase } from "@/services/menuData";
 
 export const dynamic = "force-static";
 
+/**
+ * Date the page content last really changed. Update it when you change page copy,
+ * prices or menu items.
+ *
+ * Do NOT use `new Date()`: that stamps every URL with the deploy time on every build,
+ * so Google learns the lastmod values are meaningless and stops using them to decide
+ * what to recrawl (slowing down indexing of new/changed pages).
+ */
+const CONTENT_LAST_UPDATED = new Date("2026-12-11");
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://madararestaurant.com";
-  const now = new Date();
+  const now = CONTENT_LAST_UPDATED;
 
   // Core Landing and Pillar Pages
   const staticRoutes: MetadataRoute.Sitemap = [
