@@ -18,6 +18,16 @@ import {
 } from "@/services/menuData";
 import { getDishFallbackImage, MENU_FALLBACK_IMAGE } from "@/utils/menuUtils";
 import ProductDetailClient from "./ProductDetailClient";
+import ProductSeoContent from "./ProductSeoContent";
+
+// Short, search-friendly labels for <title> (category display names are too long for SERPs).
+const CATERING_SEARCH_LABELS: Record<string, string> = {
+  birthday_party: "Party & Corporate Catering",
+  bana_alms: "Bana & Dane Catering",
+  funeral: "Funeral Catering",
+  mala_batha: "Mala Batha Catering",
+  custom: "Custom Event Catering",
+};
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -59,7 +69,7 @@ export async function generateMetadata({
 
   if (!product) {
     return {
-      title: "Menu Item Not Found | Madara Restaurant Homagama",
+      title: "Menu Item Not Found",
       description:
         "The requested food item or catering package was not found in our menu.",
     };
@@ -90,8 +100,17 @@ export async function generateMetadata({
     if (cat) imageUrl = cat.image;
   }
 
-  const seoTitle = `${title} (${priceText}) | Madara Restaurant Homagama`;
-  const seoDescription = `${description} Order online or inquire about catering in Homagama & Colombo. Phone: ${RESTAURANT_INFO.phoneFormatted}.`;
+  // The layout template appends " | Madara Restaurant Homagama" to the <title>.
+  const seoTitle = isRest
+    ? `${title} – ${priceText.replace("/=", "")} in Homagama`
+    : `${title.replace(/^Menu \d+\s*[–-]\s*/, "")} – ${
+        CATERING_SEARCH_LABELS[(item as CateringPackageDetail).categoryId] ??
+        "Event Catering"
+      } Homagama`;
+  const ogTitle = `${seoTitle} | Madara Restaurant`;
+  const seoDescription = isRest
+    ? `${description} ${priceText.replace("/=", "")} at Madara Restaurant, Athurugiriya Rd, Homagama. Dine-in or takeaway, open daily 7am–10pm. Call ${RESTAURANT_INFO.phoneFormatted}.`
+    : `${description} ${priceText}. Event catering across Homagama & Colombo. Call or WhatsApp ${RESTAURANT_INFO.phoneFormatted} for a quote.`;
 
   return {
     title: seoTitle,
@@ -108,7 +127,7 @@ export async function generateMetadata({
       canonical: `https://madararestaurant.com/menu/${id}/`,
     },
     openGraph: {
-      title: seoTitle,
+      title: ogTitle,
       description: seoDescription,
       url: `https://madararestaurant.com/menu/${id}/`,
       siteName: "Madara Restaurant & Catering",
@@ -125,7 +144,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: seoTitle,
+      title: ogTitle,
       description: seoDescription,
       images: [imageUrl],
     },
@@ -215,8 +234,6 @@ export default async function ProductDetailPage({ params }: PageProps) {
             suitableForDiet: (item as MenuItem).isVegetarian
               ? "https://schema.org/VegetarianDiet"
               : undefined,
-            menuAddOn:
-              "Buffet Setup, Welcome Drinks & Desserts available upon request",
           }
         : {
             "@type": "Product",
@@ -257,7 +274,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
       <ProductDetailClient
         product={product}
         relatedProducts={relatedProducts}
-      />
+      >
+        <ProductSeoContent product={product} />
+      </ProductDetailClient>
     </>
   );
 }

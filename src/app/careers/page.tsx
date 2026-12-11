@@ -4,7 +4,7 @@ import { JOB_VACANCIES, RESTAURANT_INFO } from "@/data/restaurantData";
 import ModernCareersView from "@/components/modern/ModernCareersView";
 
 export const metadata: Metadata = {
-  title: "Careers & Job Vacancies | Madara Restaurant Homagama",
+  title: "Careers & Job Vacancies in Homagama",
   description:
     "Join our team in Homagama. Immediate job vacancies for Chefs, Cooks, Kitchen Helpers, Cleaners & Waiters. Attractive salary and free meals. Apply online today!",
   keywords: [

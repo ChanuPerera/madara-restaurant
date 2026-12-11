@@ -46,11 +46,14 @@ export type { UnifiedProduct };
 interface ProductDetailClientProps {
   product: UnifiedProduct;
   relatedProducts: UnifiedProduct[];
+  /** Server-rendered SEO copy (see ProductSeoContent), placed above "You Might Also Like". */
+  children?: React.ReactNode;
 }
 
 export default function ProductDetailClient({
   product,
   relatedProducts,
+  children,
 }: ProductDetailClientProps) {
   const router = useRouter();
   const { language } = useLanguage();
@@ -629,6 +632,8 @@ export default function ProductDetailClient({
             </div>
           </div>
         </div>
+
+        {children}
 
         {/* Related Options Section */}
         {dynamicRelatedProducts.length > 0 && (

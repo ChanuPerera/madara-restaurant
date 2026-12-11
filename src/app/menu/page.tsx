@@ -4,7 +4,7 @@ import MenuCatalogClient from "./MenuCatalogClient";
 import { RESTAURANT_INFO } from "@/data/restaurantData";
 
 export const metadata: Metadata = {
-  title: "Food Menu, BYOB Bites & Catering Prices | Madara Restaurant Homagama",
+  title: "Food Menu & Prices – Kottu, Fried Rice & BYOB Bites",
   description:
     "Explore dine-in & takeaway food menu at Madara Restaurant Homagama. Fried rice, cheese kottu, seafood, Mongolian wok, BYOB bites & event catering packages with transparent prices.",
   keywords: [
