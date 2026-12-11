@@ -1,15 +1,15 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { collection, onSnapshot, getDocs } from "firebase/firestore";
+import { collection, onSnapshot, getDocs } from "@/lib/firestore";
 import { db } from "@/lib/firebase";
-import menuImg1 from "@/assets/3dmenu/1.png";
-import menuImg2 from "@/assets/3dmenu/2.png";
-import menuImg3 from "@/assets/3dmenu/3.png";
-import menuImg4 from "@/assets/3dmenu/4.png";
-import menuImg5 from "@/assets/3dmenu/5.png";
-import menuImg6 from "@/assets/3dmenu/6.png";
-import menuImg7 from "@/assets/3dmenu/7.png";
+import menuImg1 from "@/assets/3dmenu/1.webp";
+import menuImg2 from "@/assets/3dmenu/2.webp";
+import menuImg3 from "@/assets/3dmenu/3.webp";
+import menuImg4 from "@/assets/3dmenu/4.webp";
+import menuImg5 from "@/assets/3dmenu/5.webp";
+import menuImg6 from "@/assets/3dmenu/6.webp";
+import menuImg7 from "@/assets/3dmenu/7.webp";
 
 export interface ShowcaseDish {
   id: string;

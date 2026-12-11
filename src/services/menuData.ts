@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, getDocs, query, where, limit } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, query, where, limit } from "@/lib/firestore";
 import { db } from "@/lib/firebase";
 import { 
   MenuItem, 
