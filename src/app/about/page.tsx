@@ -4,7 +4,7 @@ import AboutPageClient from "./AboutPageClient";
 import { RESTAURANT_INFO } from "@/data/restaurantData";
 
 export const metadata: Metadata = {
-  title: "About Madara Restaurant & Catering Services Homagama",
+  title: { absolute: "About Madara Restaurant & Catering Services, Homagama" },
   description:
     "Discover Homagama's trusted catering specialist with over 650 successful events. Master chefs, hygienic preparation, and full event hospitality. Contact us today!",
   keywords: [

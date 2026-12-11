@@ -32,11 +32,12 @@ const cinzel = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Madara Restaurant Homagama | Multi-Cuisine Dine-in, BYOB & Catering",
+    // Leads with the exact query people search ("homagama restaurant") and names the dishes they want.
+    default: "Madara Restaurant Homagama | Kottu, Fried Rice, BYOB & Catering",
     template: "%s | Madara Restaurant Homagama",
   },
   description:
-    "Visit Homagama's top multi-cuisine restaurant on Athurugiriya Road. Dine-in, BYOB with zero corkage, takeaway, and Sri Lankan, Chinese & Mongolian wok food. Event catering specialist.",
+    "Family restaurant on Athurugiriya Rd, Homagama. Kottu, fried rice, Mongolian wok & seafood. BYOB with zero corkage. Open daily 7am–10pm. Call 070 453 5815.",
   keywords: [
     "Madara Restaurant",
     "Homagama Restaurant",
@@ -131,11 +132,6 @@ export default function RootLayout({
         description:
           "Homagama's premier catering service and multi-cuisine restaurant",
         inLanguage: ["en", "si"],
-        potentialAction: {
-          "@type": "SearchAction",
-          target: "https://madararestaurant.com/menu/?q={search_term_string}",
-          "query-input": "required name=search_term_string",
-        },
       },
       {
         "@type": "Restaurant",
@@ -229,13 +225,9 @@ export default function RootLayout({
             closes: "22:00",
           },
         ],
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.9",
-          reviewCount: "650",
-          bestRating: "5",
-          worstRating: "1",
-        },
+        // No aggregateRating here: Google treats ratings a business publishes about itself as
+        // "self-serving reviews" (not eligible for stars, and can trigger a manual action).
+        // Real star ratings come from the Google Business Profile.
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Madara Restaurant & Catering Services",

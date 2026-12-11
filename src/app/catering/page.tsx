@@ -4,7 +4,7 @@ import CateringPageClient from "./CateringPageClient";
 import { RESTAURANT_INFO } from "@/data/restaurantData";
 
 export const metadata: Metadata = {
-  title: "Catering Packages & Event Menus | Madara Restaurant",
+  title: "Catering Packages & Event Menus in Homagama",
   description:
     "All-inclusive event catering menus with per-person packages, buffet warmers, tableware, and steward services in Homagama & Colombo. Book via WhatsApp today!",
   keywords: [
