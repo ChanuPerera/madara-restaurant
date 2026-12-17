@@ -5,7 +5,11 @@ import { connectFirestoreEmulator, getFirestore, type Firestore } from "firebase
 // /__/auth/* to Firebase), so Google's account picker says "continue to madararestaurant.com"
 // instead of the Firebase project domain. Everywhere else (localhost, previews) use Firebase's own.
 const SITE_AUTH_HOST = "madararestaurant.com";
-const onLiveSite = typeof window !== "undefined" && window.location.hostname === SITE_AUTH_HOST;
+// Switched OFF until Google's OAuth client accepts https://madararestaurant.com/__/auth/handler
+// (sign-in failed with redirect_uri_mismatch). Set to true to route sign-in through the site again.
+const USE_SITE_AUTH_HOST = false;
+const onLiveSite =
+  USE_SITE_AUTH_HOST && typeof window !== "undefined" && window.location.hostname === SITE_AUTH_HOST;
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSyCyUMqWbUy7YxD4Vvcej0YaajPmOdnAtYU",
