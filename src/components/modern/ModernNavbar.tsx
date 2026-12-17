@@ -8,7 +8,6 @@ import { useLanguage } from "@/context/LanguageContext";
 import { RESTAURANT_INFO } from "@/data/restaurantData";
 import OrLogo from "@/assets/orlogo-01.png";
 import SantaHat from "@/components/festive/SantaHat";
-import FairyLights from "@/components/festive/FairyLights";
 import {
   Phone,
   MessageCircle,
@@ -207,13 +206,6 @@ export default function ModernNavbar() {
           </div>
         )}
       </div>
-
-      {/* Festive fairy lights (season only): along the top edge on phones/tablets so they never cross the hero headline, hanging under the capsule on desktop */}
-      {!mobileMenuOpen && (
-        <div className="absolute left-4 right-4 sm:left-6 sm:right-6 lg:left-8 lg:right-8 top-0 lg:top-auto lg:-bottom-3">
-          <FairyLights className="max-w-7xl mx-auto px-3" />
-        </div>
-      )}
     </header>
   );
 }

@@ -10,7 +10,6 @@ import HeroImg4 from "@/assets/hero/4.webp";
 import HeroImg5 from "@/assets/hero/5.webp";
 import { useLanguage } from "@/context/LanguageContext";
 import { RESTAURANT_INFO } from "@/data/restaurantData";
-import Snowfall from "@/components/festive/Snowfall";
 import Steam from "@/components/festive/Steam";
 import FestiveCountdown from "@/components/festive/FestiveCountdown";
 import { 
@@ -155,8 +154,6 @@ export default function ModernHero() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1100px] h-[1100px] rounded-full pointer-events-none bg-[radial-gradient(circle,rgba(251,191,36,0.10)_0%,rgba(251,191,36,0.05)_35%,transparent_70%)]" />
       <div className="absolute -top-20 -right-20 w-[700px] h-[700px] rounded-full pointer-events-none bg-[radial-gradient(circle,rgba(251,146,60,0.10)_0%,rgba(251,146,60,0.05)_35%,transparent_70%)]" />
 
-      {/* Festive snowfall behind the content (season only). Blue-grey flakes so they read on the light background. */}
-      <Snowfall color="148,170,200" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto relative z-10">
 

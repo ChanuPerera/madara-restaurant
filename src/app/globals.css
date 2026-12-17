@@ -453,36 +453,15 @@ html.festive .festive-foil {
   85%, 100% { background-position: 0% 0; }
 }
 
-/* Twinkling fairy lights under the navbar */
-.festive-lights {
-  display: flex;
-  height: 16px;
-  overflow: hidden;
-  /* Sagging wire: one 44px swag, repeated */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='16'%3E%3Cpath d='M0 2 Q22 12 44 2' fill='none' stroke='%2357534e' stroke-width='1.2'/%3E%3C/svg%3E");
-  background-repeat: repeat-x;
-  background-size: 44px 16px;
+/* Site-wide festive sky (FestiveSky.tsx): snow + Santa above page content,
+   below the navbar (z-50) and the fireworks overlay (z-70). Never blocks clicks. */
+.festive-sky {
+  z-index: 45;
 }
 
-.festive-lights__segment {
-  flex: 0 0 44px;
-  display: flex;
-  justify-content: center;
-  padding-top: 6px;
-}
-
-.festive-lights__bulb {
-  width: 6px;
-  height: 9px;
-  border-radius: 40% 40% 50% 50% / 30% 30% 70% 70%;
-  background: var(--bulb);
-  box-shadow: 0 0 6px 1px var(--bulb);
-  animation: festive-twinkle 2.4s ease-in-out infinite;
-}
-
-@keyframes festive-twinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+.festive-santa {
+  z-index: 46;
+  transform-origin: 50% 60%;
 }
 
 /* Santa hat on the logo: a gentle wobble */
@@ -541,7 +520,6 @@ html.festive .festive-foil {
   html.festive .text-gradient-gold,
   html.festive .text-gradient-orange,
   html.festive .festive-foil,
-  .festive-lights__bulb,
   .festive-hat,
   .festive-digit {
     animation: none;
