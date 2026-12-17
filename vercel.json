@@ -46,6 +46,10 @@
   ],
   "rewrites": [
     {
+      "source": "/__/auth/:page/:file",
+      "destination": "https://madara-40289.firebaseapp.com/__/auth/:file"
+    },
+    {
       "source": "/__/auth/:path*/",
       "destination": "https://madara-40289.firebaseapp.com/__/auth/:path*"
     },
