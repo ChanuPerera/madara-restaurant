@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp, FirebaseApp } from "firebase/app";
-import { getFirestore, type Firestore } from "firebase/firestore/lite";
+import { connectFirestoreEmulator, getFirestore, type Firestore } from "firebase/firestore/lite";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSyCyUMqWbUy7YxD4Vvcej0YaajPmOdnAtYU",
@@ -19,5 +19,10 @@ if (!getApps().length) {
 }
 
 db = getFirestore(app);
+
+// Local QA only (see components/festive/xmas-tree/treeApi.ts). Removed from normal builds.
+if (process.env.FIREBASE_EMULATORS === "1") {
+  connectFirestoreEmulator(db, "127.0.0.1", 8089);
+}
 
 export { app, db, firebaseConfig };

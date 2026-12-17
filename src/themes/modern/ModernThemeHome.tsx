@@ -8,6 +8,7 @@ import ModernCateringGrid from "@/components/modern/ModernCateringGrid";
 import ModernMenuSection from "@/components/modern/ModernMenuSection";
 import ModernFooter from "@/components/modern/ModernFooter";
 import MobileActionDock from "@/components/MobileActionDock";
+import ChristmasTreeSection from "@/components/festive/xmas-tree/ChristmasTreeGate";
 
 /**
  * ModernThemeHome
@@ -21,6 +22,9 @@ export default function ModernThemeHome() {
 
       {/* Modern Minimal Hero Section */}
       <ModernHero />
+
+      {/* Festive season only: decorate the 3D Christmas tree, get a Christmas Eve promo code */}
+      <ChristmasTreeSection />
 
       {/* Showstopper: Interactive 3D Food Carousel */}
       <section id="signatures" className="scroll-mt-20">
