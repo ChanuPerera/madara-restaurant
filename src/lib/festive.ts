@@ -9,6 +9,7 @@
  * - ?festive=on|off                      force the season on/off for this page view
  * - ?festive_now=2026-12-31T23:59:50+05:30  pretend the clock is at that instant
  * - ?fireworks=1                         play the New Year fireworks burst on load
+ * - ?santa=1                            send Santa's sleigh across right away
  */
 
 export type FestivePhase =

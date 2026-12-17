@@ -22,7 +22,6 @@ import {
 } from "lucide-react";
 import OrLogo from "@/assets/orlogo-01.png";
 import SantaHat from "@/components/festive/SantaHat";
-import FairyLights from "@/components/festive/FairyLights";
 import { useLanguage } from "@/context/LanguageContext";
 export default function Navbar() {
   const { language, setLanguage, t } = useLanguage();
@@ -248,10 +247,6 @@ export default function Navbar() {
             </nav>
           </div>
         </div>
-        {/* Festive fairy lights (season only) */}
-        {!mobileMenuOpen && (
-          <FairyLights className="absolute left-0 right-0 top-full" />
-        )}
       </header>
 
       {/* ======================================================== */}

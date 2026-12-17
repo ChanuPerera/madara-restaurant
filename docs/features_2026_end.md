@@ -7,13 +7,16 @@ first festive release. Pick them up later (they also adapt well to Avurudu in Ap
 
 - Santa hat on the logo (`ModernNavbar`, classic `Navbar`), festive favicon (`public/icon-festive.svg`)
 - Gold-foil shimmer on accent headings (`html.festive` + `.text-gradient-gold`/`.text-gradient-orange`/`.festive-foil`)
-- Snowfall over the hero (canvas), twinkling fairy lights under the navbar
+- Site-wide snowfall using the real snowflake artwork (`src/assets/seasonal/christmas/snowflake.webp`)
+- Santa's sleigh riding right to left along the bottom of the screen every 22-38 s, dropping glowing
+  golden stars that fade out after 3 s (`FestiveSky.tsx`)
+- Removed after review: hero-only snowfall, twinkling fairy lights under the navbar
 - Countdown to Christmas Eve → New Year, fireworks burst at New Year midnight (Sri Lanka time)
 - Steam rising from the hero dish (year-round)
 
 How it is switched on: `src/lib/festive.ts`. Automatically active **1 Dec to 6 Jan** (Asia/Colombo),
 override with `NEXT_PUBLIC_FESTIVE=on|off`. QA query params: `?festive=on`,
-`?festive_now=2026-12-31T23:59:50+05:30`, `?fireworks=1`.
+`?festive_now=2026-12-31T23:59:50+05:30`, `?fireworks=1`, `?santa=1`.
 
 ---
 

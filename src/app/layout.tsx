@@ -116,6 +116,7 @@ export const metadata: Metadata = {
 
 import FloatingCareersButton from "@/components/FloatingCareersButton";
 import FestiveEffects from "@/components/festive/FestiveEffects";
+import FestiveSky from "@/components/festive/FestiveSky";
 
 export default function RootLayout({
   children,
@@ -303,6 +304,7 @@ export default function RootLayout({
             {children}
             <FloatingCareersButton />
             <FestiveEffects />
+            <FestiveSky />
           </LanguageProvider>
         </ThemeProvider>
       </body>
