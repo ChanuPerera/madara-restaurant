@@ -84,6 +84,11 @@ export function signOutUser(): Promise<void> {
 }
 
 let usedInitial = false;
+/** Fresh read of the tree (decorations + on/off switch), for background refreshes. */
+export function refreshTree(): Promise<{ enabled: boolean; ornaments: TreeOrnament[] }> {
+  return readTreeDoc();
+}
+
 export async function loadTree(): Promise<TreeOrnament[]> {
   const d = usedInitial ? await readTreeDoc() : await initialTreeDoc();
   usedInitial = true;

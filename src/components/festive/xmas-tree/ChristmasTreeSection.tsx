@@ -244,6 +244,7 @@ function TreeSectionInner() {
 
   const [near, setNear] = useState(false);
   const [ready, setReady] = useState(false);
+  const [switchedOff, setSwitchedOff] = useState(false);
   const [webgl, setWebgl] = useState(true);
   const [ornaments, setOrnaments] = useState<TreeOrnament[]>([]);
   const [user, setUser] = useState<TreeUser | null>(null);
@@ -329,6 +330,44 @@ function TreeSectionInner() {
       sceneRef.current = null;
     };
   }, [near]);
+
+  // 2b. Quietly pick up other visitors' decorations (and the CMS switch) without a reload:
+  // re-read the tree every 20 s while the section is on screen and the tab is visible.
+  useEffect(() => {
+    if (!ready) return;
+    const section = sectionRef.current;
+    let onScreen = false;
+    let busy = false;
+    const sameList = (a: TreeOrnament[], b: TreeOrnament[]) =>
+      a.length === b.length && a.every((o, i) => o.k === b[i]?.k && o.n === b[i]?.n);
+    const refresh = async () => {
+      if (busy || !onScreen || document.visibilityState !== "visible" || !apiRef.current) return;
+      busy = true;
+      try {
+        const d = await apiRef.current.refreshTree();
+        if (!d.enabled) setSwitchedOff(true);
+        setOrnaments((cur) => (sameList(cur, d.ornaments) ? cur : d.ornaments));
+      } catch {
+        /* offline or blocked: try again next tick */
+      } finally {
+        busy = false;
+      }
+    };
+    const io = new IntersectionObserver(([e]) => {
+      const was = onScreen;
+      onScreen = e.isIntersecting;
+      if (onScreen && !was) void refresh();
+    });
+    if (section) io.observe(section);
+    const onVis = () => void refresh();
+    document.addEventListener("visibilitychange", onVis);
+    const timer = window.setInterval(refresh, 20000);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+      window.clearInterval(timer);
+    };
+  }, [ready]);
 
   // 3. Keep the 3D tree in sync with the decorations list.
   useEffect(() => {
@@ -455,6 +494,9 @@ function TreeSectionInner() {
   const chosen = DECORATIONS.find((d) => d.id === choice);
   const count = ornaments.length;
 
+  // Turned OFF in the CMS while this page was open: remove the section quietly.
+  if (switchedOff) return null;
+
   return (
     <section
       ref={sectionRef}
@@ -538,7 +580,7 @@ function TreeSectionInner() {
             )}
             {tip && (
               <div
-                className="absolute pointer-events-none -translate-x-1/2 -translate-y-full rounded-md bg-white text-stone-800 text-xs font-semibold px-2 py-1 shadow"
+                className="absolute z-30 pointer-events-none whitespace-nowrap -translate-x-1/2 -translate-y-full rounded-md bg-white text-stone-800 text-xs font-semibold px-2 py-1 shadow-lg ring-1 ring-black/5"
                 style={{ left: tip.x, top: tip.y - 10 }}
               >
                 {t(T.from)} {tip.name}
