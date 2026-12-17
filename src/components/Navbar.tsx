@@ -21,6 +21,8 @@ import {
   ChevronDown
 } from "lucide-react";
 import OrLogo from "@/assets/orlogo-01.png";
+import SantaHat from "@/components/festive/SantaHat";
+import FairyLights from "@/components/festive/FairyLights";
 import { useLanguage } from "@/context/LanguageContext";
 export default function Navbar() {
   const { language, setLanguage, t } = useLanguage();
@@ -114,12 +116,13 @@ export default function Navbar() {
           {/* Row 1: Logo (Left) and Buttons/Mobile Toggle (Right) */}
           <div className="flex items-center justify-between">
             {/* Brand Logo with OrLogo */}
-            <Link href="/" className="flex items-center group">
+            <Link href="/" className="relative flex items-center group">
               <img
                 src={OrLogo.src}
                 alt="MADARA Logo"
                 className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
+              <SantaHat className="absolute -top-2 -left-2 w-7 sm:w-8 h-auto" />
             </Link>
 
             {/* Desktop CTA Action Buttons (First Row - Right Side) */}
@@ -245,6 +248,10 @@ export default function Navbar() {
             </nav>
           </div>
         </div>
+        {/* Festive fairy lights (season only) */}
+        {!mobileMenuOpen && (
+          <FairyLights className="absolute left-0 right-0 top-full" />
+        )}
       </header>
 
       {/* ======================================================== */}
