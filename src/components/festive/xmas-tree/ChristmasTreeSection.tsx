@@ -398,6 +398,17 @@ function TreeSectionInner() {
     setError(null);
     setChoice(id);
     setStep("place");
+    // On phones/tablets the panel sits below the tree: bring the tree into view so the
+    // visitor can tap where to hang the decoration.
+    const stage = stageRef.current?.parentElement;
+    if (stage && window.matchMedia("(max-width: 1023px)").matches) {
+      const rect = stage.getBoundingClientRect();
+      const navOffset = 72; // fixed navbar
+      const free = window.innerHeight - navOffset - rect.height;
+      const top = rect.top + window.scrollY - navOffset - Math.max(0, free / 2);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+    }
   };
 
   const confirm = useCallback(
@@ -490,12 +501,34 @@ function TreeSectionInner() {
               <Sparkles className="inline w-3.5 h-3.5 mr-1 -mt-0.5 text-amber-300" aria-hidden />
               {count} {count === 1 && lang === "en" ? "decoration so far" : t(T.count)}
             </div>
-            {step === "place" && webgl && (
+            {step === "place" && webgl && !spot && (
               <div className="absolute bottom-3 inset-x-3 flex justify-center pointer-events-none">
                 <p className="rounded-full bg-black/55 text-white text-xs sm:text-sm px-4 py-2 text-center">
                   <MousePointerClick className="inline w-4 h-4 mr-1.5 -mt-0.5" aria-hidden />
                   {chosen?.placement === "ground" ? t(T.tapGround) : t(T.tapTree)}
                 </p>
+              </div>
+            )}
+            {/* Phones/tablets: confirm right on the tree, the panel is further down the page. */}
+            {step === "place" && webgl && spot && (
+              <div className="lg:hidden absolute bottom-3 inset-x-3 z-10 flex gap-2 justify-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSpot(null);
+                    sceneRef.current?.clearCandidate();
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-4 py-2.5 text-xs font-semibold text-stone-700 shadow-lg"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden /> {t(T.another)}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => confirm(spot)}
+                  className="rounded-full bg-red-700 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-black/30"
+                >
+                  {chosen?.placement === "ground" ? t(T.placeHere) : t(T.hangHere)}
+                </button>
               </div>
             )}
             {step !== "place" && ready && webgl && (
