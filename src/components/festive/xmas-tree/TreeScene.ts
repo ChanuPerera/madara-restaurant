@@ -32,6 +32,7 @@ import {
   Material,
   Matrix4,
   Mesh,
+  MeshBasicMaterial,
   MeshStandardMaterial,
   Object3D,
   PerspectiveCamera,
@@ -70,15 +71,18 @@ export interface TreeSceneOptions {
 }
 
 // ---- Tree shape (tree-local units, ground at y = 0) -------------------------
+// Seven overlapping branch tiers; each gets drooping, snow-dusted branch tips.
 const TIERS = [
-  { base: 0.7, h: 1.6, r: 1.9, color: "#12572f" },
-  { base: 1.4, h: 1.4, r: 1.55, color: "#155f34" },
-  { base: 2.05, h: 1.2, r: 1.2, color: "#12572f" },
-  { base: 2.65, h: 1.0, r: 0.85, color: "#155f34" },
-  { base: 3.2, h: 0.8, r: 0.5, color: "#186838" },
+  { base: 0.62, h: 1.45, r: 1.95 },
+  { base: 1.12, h: 1.35, r: 1.68 },
+  { base: 1.62, h: 1.2, r: 1.4 },
+  { base: 2.1, h: 1.08, r: 1.12 },
+  { base: 2.55, h: 0.95, r: 0.86 },
+  { base: 2.98, h: 0.82, r: 0.6 },
+  { base: 3.36, h: 0.7, r: 0.36 },
 ];
-const TREE_TOP = 4.0;
-const GROUND_R = 2.8;
+const TREE_TOP = 4.06;
+const GROUND_R = 3.4;
 const GIFT_RING = { min: 1.05, max: 2.45 };
 
 /** Outer radius of the tree silhouette at height y. */
@@ -97,7 +101,7 @@ function treeRadiusAt(y: number): number {
  */
 function onBranchTips(x: number, y: number, z: number): Vec3 {
   const d = Math.hypot(x, z) || 1;
-  const r = Math.max(d, treeRadiusAt(y) * 1.05 + 0.07);
+  const r = Math.max(d, treeRadiusAt(y) * 1.1 + 0.05);
   const yy = Math.min(TREE_BOUNDS.yMax, Math.max(TREE_BOUNDS.yMin, y));
   return [(x / d) * r, yy, (z / d) * r];
 }
@@ -493,11 +497,11 @@ export class TreeScene {
     this.scene.environment = this.pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     this.scene.environmentIntensity = 0.55;
 
-    this.scene.add(new HemisphereLight("#fff3dc", "#14324a", 0.85));
+    this.scene.add(new HemisphereLight("#dfe9ff", "#1a2c44", 0.8));
     const key = new DirectionalLight("#ffe2b0", 1.6);
     key.position.set(4, 6, 6);
     this.scene.add(key);
-    const rim = new DirectionalLight("#9ec5ff", 0.7);
+    const rim = new DirectionalLight("#a9c8ff", 1.1);
     rim.position.set(-5, 3, -4);
     this.scene.add(rim);
 
@@ -538,28 +542,59 @@ export class TreeScene {
 
   // ---------------------------------------------------------------- building
   private buildTree() {
-    for (const t of TIERS) {
-      const geo = new ConeGeometry(t.r, t.h, 18, 3);
-      // Jagged, branchy rim: push every other rim vertex out/in.
+    const dark = new Color("#06260f");
+    const mid = new Color("#14522a");
+    const tip = new Color("#2f7a42");
+    const snow = new Color("#f2f7ff");
+    const c = new Color();
+    TIERS.forEach((t, ti) => {
+      const LOBES = 9 + (ti % 3);
+      const seed = ti * 1.7;
+      const geo = new ConeGeometry(t.r, t.h, 44, 5);
       const pos = geo.attributes.position as BufferAttribute;
+      const colors = new Float32Array(pos.count * 3);
+      // Vertices of the bottom cap (drawn as group 1) stay dark and snow-free.
+      const capVerts = new Set<number>();
+      const idx = geo.index!;
+      const capGroup = geo.groups[1];
+      if (capGroup) for (let i = capGroup.start; i < capGroup.start + capGroup.count; i++) capVerts.add(idx.getX(i));
+
       for (let i = 0; i < pos.count; i++) {
         const x = pos.getX(i);
         const z = pos.getZ(i);
         const y = pos.getY(i);
+        const u = (t.h / 2 - y) / t.h; // 0 at the tip of the cone, 1 at its rim
         const ang = Math.atan2(z, x);
-        const seg = Math.round(((ang + Math.PI) / (Math.PI * 2)) * 18);
-        const k = 1 + (seg % 2 === 0 ? 0.07 : -0.05) * (0.5 - y / t.h);
-        pos.setXYZ(i, x * k, y, z * k);
+        // Periodic in angle (integer frequencies), so seam vertices move together.
+        const lobe = Math.pow(Math.max(0, Math.cos(ang * LOBES + seed)), 2.2);
+        const noise = 0.5 + 0.5 * Math.sin(ang * 7 + seed * 3) * Math.sin(ang * 3 - y * 9 + seed);
+        const k = 1 + lobe * 0.17 * u - (1 - lobe) * 0.06 * u + (noise - 0.5) * 0.04 * u;
+        const droop = lobe * 0.16 * u * u;
+        pos.setXYZ(i, x * k, y - droop, z * k);
+
+        if (capVerts.has(i)) {
+          c.copy(dark).multiplyScalar(0.7);
+        } else {
+          c.copy(dark).lerp(mid, Math.min(1, 0.35 + u * 0.8)).lerp(tip, lobe * u * 0.7);
+          c.multiplyScalar(0.85 + noise * 0.3);
+          // Snow settles on the upper side of the drooping tips, plus a few patches.
+          const snowAmt =
+            Math.min(1, Math.max(0, (lobe * u - 0.72) * 3.2)) * 0.8 + (noise > 0.9 && u > 0.3 && u < 0.8 ? 0.3 : 0);
+          c.lerp(snow, Math.min(0.8, snowAmt));
+        }
+        colors.set([c.r, c.g, c.b], i * 3);
       }
+      geo.setAttribute("color", new BufferAttribute(colors, 3));
       geo.computeVertexNormals();
       const mesh = new Mesh(
         geo,
-        new MeshStandardMaterial({ color: t.color, roughness: 0.85, metalness: 0, flatShading: true }),
+        new MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, flatShading: true }),
       );
       mesh.position.y = t.base + t.h / 2;
+      mesh.rotation.y = ti * 0.37;
       this.tree.add(mesh);
       this.tierMeshes.push(mesh);
-    }
+    });
 
     const trunk = new Mesh(
       new CylinderGeometry(0.22, 0.3, 0.75, 10),
@@ -623,25 +658,52 @@ export class TreeScene {
   }
 
   private buildGround(): Mesh {
+    // Snow mound that fades out at the edge, so it melts into the page's snowfield.
+    const fade = (inner: number, alpha: number) => {
+      const cv = document.createElement("canvas");
+      cv.width = cv.height = 128;
+      const g = cv.getContext("2d")!;
+      // alphaMap reads the green channel, so draw the fade as grey on black.
+      const v = Math.round(alpha * 255);
+      g.fillStyle = "#000";
+      g.fillRect(0, 0, 128, 128);
+      const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      grad.addColorStop(0, `rgb(${v},${v},${v})`);
+      grad.addColorStop(inner, `rgb(${v},${v},${v})`);
+      grad.addColorStop(1, "#000");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 128, 128);
+      return new CanvasTexture(cv);
+    };
     const ground = new Mesh(
-      new CircleGeometry(GROUND_R, 56),
-      new MeshStandardMaterial({ color: "#f3f6fb", roughness: 1, metalness: 0 }),
+      new CircleGeometry(GROUND_R, 64),
+      new MeshStandardMaterial({ color: "#eef3fa", roughness: 1, metalness: 0, alphaMap: fade(0.45, 1), transparent: true }),
     );
     ground.rotation.x = -Math.PI / 2;
     this.tree.add(ground);
 
-    // A few soft snow mounds.
-    const moundMat = new MeshStandardMaterial({ color: "#ffffff", roughness: 1 });
-    const moundGeo = new SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+    // Soft contact shadow under the branches.
+    const shadow = new Mesh(
+      new CircleGeometry(1.9, 48),
+      new MeshBasicMaterial({ color: "#1d2b45", alphaMap: fade(0.1, 0.3), transparent: true, depthWrite: false }),
+    );
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.position.y = 0.004;
+    this.tree.add(shadow);
+
+    // A few soft snow drifts.
+    const moundMat = new MeshStandardMaterial({ color: "#f8fbff", roughness: 1 });
+    const moundGeo = new SphereGeometry(1, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2);
     [
-      [2.3, -0.6, 0.45],
-      [-2.2, 0.9, 0.38],
-      [0.5, 2.35, 0.32],
-      [-1.0, -2.25, 0.4],
-    ].forEach(([x, z, s]) => {
+      [2.25, -0.7, 0.5],
+      [-2.15, 0.85, 0.42],
+      [0.6, 2.3, 0.3],
+      [-1.1, -2.2, 0.45],
+      [1.6, 1.5, 0.22],
+    ].forEach(([x, z, sc]) => {
       const m = new Mesh(moundGeo, moundMat);
       m.position.set(x, 0, z);
-      m.scale.set(s, s * 0.45, s);
+      m.scale.set(sc, sc * 0.4, sc);
       this.tree.add(m);
     });
     return ground;

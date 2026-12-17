@@ -14,6 +14,7 @@ import {
   type XmasPromo,
 } from "@/lib/xmasTree";
 import { useFestive } from "../useFestive";
+import WinterScene, { WinterLand } from "./WinterScene";
 import type { TreeScene as TreeSceneType } from "./TreeScene";
 import type { TreeUser } from "./treeApi";
 
@@ -447,27 +448,31 @@ function TreeSectionInner() {
     <section
       ref={sectionRef}
       id="christmas-tree"
-      className="relative scroll-mt-20 py-14 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-[#FAF8F5] via-[#f4efe6] to-[#FAF8F5]"
+      className="relative isolate overflow-hidden scroll-mt-20 pt-20 pb-16 sm:pt-28 sm:pb-20 px-4 sm:px-6 bg-[#0a1a3a]"
       aria-labelledby="xmas-tree-title"
     >
-      <div className="max-w-6xl mx-auto">
+      <WinterScene />
+      <div className="relative max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <p className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-red-700">
+          <p className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-amber-200">
             <TreePine className="w-4 h-4" aria-hidden /> {t(T.eyebrow)}
           </p>
           <h2
             id="xmas-tree-title"
-            className="mt-3 text-3xl sm:text-5xl font-black font-serif tracking-tight text-stone-900"
+            className="mt-3 text-3xl sm:text-5xl font-black font-serif tracking-tight text-amber-100 drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
           >
             <span className="festive-foil">{t(T.title)}</span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-stone-600">{t(T.lead)}</p>
+          <p className="mt-3 text-sm sm:text-base text-slate-200/90">{t(T.lead)}</p>
         </div>
 
-        <div className="grid lg:grid-cols-[1.25fr_1fr] gap-6 lg:gap-8 items-stretch">
+        <div className="grid lg:grid-cols-[1.35fr_1fr] gap-4 lg:gap-8 items-center">
           {/* 3D stage */}
-          <div className="relative rounded-3xl overflow-hidden shadow-xl ring-1 ring-black/5 bg-[radial-gradient(120%_90%_at_50%_15%,#1d3b5c_0%,#0f2238_55%,#0a1626_100%)] h-[430px] sm:h-[520px] lg:h-[560px]">
-            <div ref={stageRef} className="absolute inset-0" />
+          <div className="relative h-[460px] sm:h-[560px] lg:h-[640px] -mx-4 sm:mx-0">
+            <WinterLand />
+            {/* warm glow behind the tree */}
+            <div aria-hidden className="absolute left-1/2 top-[18%] h-[70%] w-[80%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,214,120,0.22),rgba(255,180,90,0.08)_55%,transparent)]" />
+            <div ref={stageRef} className="absolute inset-0 z-[1]" />
             {!ready && (
               <div className="absolute inset-0 flex items-center justify-center text-white/70">
                 <Loader2 className="w-7 h-7 animate-spin" aria-label="Loading" />
@@ -494,9 +499,9 @@ function TreeSectionInner() {
               </div>
             )}
             {step !== "place" && ready && webgl && (
-              <p className="absolute bottom-3 inset-x-0 text-center text-[11px] text-white/55 pointer-events-none">
-                {t(T.dragHint)}
-              </p>
+              <div className="absolute bottom-3 inset-x-0 flex justify-center pointer-events-none">
+                <p className="rounded-full bg-slate-900/45 px-3 py-1 text-[11px] text-white/85">{t(T.dragHint)}</p>
+              </div>
             )}
             {tip && (
               <div
@@ -509,7 +514,7 @@ function TreeSectionInner() {
           </div>
 
           {/* Panel */}
-          <div className="rounded-3xl bg-white shadow-sm ring-1 ring-stone-200 p-5 sm:p-7 flex flex-col">
+          <div className="relative z-10 rounded-3xl bg-white/95 shadow-2xl shadow-black/30 ring-1 ring-white/60 p-5 sm:p-7 flex flex-col lg:min-h-[520px]">
             {(step === "loading" || step === "checking") && (
               <div className="flex-1 flex items-center justify-center py-16 text-stone-400">
                 <Loader2 className="w-6 h-6 animate-spin" aria-label="Loading" />
