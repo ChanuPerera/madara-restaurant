@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { RESTAURANT_INFO } from "@/data/restaurantData";
 import OrLogo from "@/assets/orlogo-01.png";
+import SantaHat from "@/components/festive/SantaHat";
+import FairyLights from "@/components/festive/FairyLights";
 import {
   Phone,
   MessageCircle,
@@ -66,13 +68,14 @@ export default function ModernNavbar() {
         <div className="flex items-center justify-between">
           {/* Brand Logo with orlogo-01.png */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="h-10 w-auto flex items-center justify-center">
+            <div className="relative h-10 w-auto flex items-center justify-center">
               <Image
                 src={OrLogo}
                 alt="Madara Logo"
                 className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
                 priority
               />
+              <SantaHat className="absolute -top-2 -left-2 w-7 h-auto" />
             </div>
             <div className="flex flex-col">
               <span className="font-serif font-bold tracking-wider text-base sm:text-lg leading-tight text-stone-900">
@@ -204,6 +207,13 @@ export default function ModernNavbar() {
           </div>
         )}
       </div>
+
+      {/* Festive fairy lights (season only): along the top edge on phones/tablets so they never cross the hero headline, hanging under the capsule on desktop */}
+      {!mobileMenuOpen && (
+        <div className="absolute left-4 right-4 sm:left-6 sm:right-6 lg:left-8 lg:right-8 top-0 lg:top-auto lg:-bottom-3">
+          <FairyLights className="max-w-7xl mx-auto px-3" />
+        </div>
+      )}
     </header>
   );
 }

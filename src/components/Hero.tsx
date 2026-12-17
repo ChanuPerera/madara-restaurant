@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { RESTAURANT_INFO } from "@/data/restaurantData";
+import Snowfall from "@/components/festive/Snowfall";
+import FestiveCountdown from "@/components/festive/FestiveCountdown";
 import { 
   Flame, 
   ChefHat, 
@@ -225,6 +227,9 @@ export default function Hero() {
         <div className="ambient-glow w-[600px] h-[600px] bg-madara-orange/15 top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 animate-glow" />
         <div className="ambient-glow w-[450px] h-[450px] bg-amber-500/10 bottom-10 right-10" />
 
+        {/* Festive snowfall over the slideshow, behind the content (season only) */}
+        <Snowfall className="z-10" />
+
         {/* Pattern Dot Grid Overlay */}
         <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.04] pointer-events-none" />
       </div>
@@ -293,6 +298,11 @@ export default function Hero() {
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>100% Punctual Guarantee</span>
               </span>
+            </div>
+
+            {/* Festive countdown: Christmas Eve, then New Year (season only) */}
+            <div>
+              <FestiveCountdown variant="dark" className="mt-4" />
             </div>
 
           </div>
