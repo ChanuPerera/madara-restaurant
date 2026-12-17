@@ -17,13 +17,25 @@ After 25 Dec 00:01 the tree stays visible (read-only) until the season ends on 7
 
 | Path | Who can read | Contents |
 | --- | --- | --- |
-| `xmas_tree/2026` | everyone | `{ ornaments: [{ k, t, p: [x,y,z], n }] }`: decoration type, position, optional first name. No emails, no codes. One read per visitor. |
+| `xmas_tree/2026` | everyone | `{ enabled, ornaments: [{ k, t, p: [x,y,z], n }] }`: the CMS on/off switch, plus decoration type, position, optional first name. No emails, no codes. One read per visitor. |
 | `xmas_promos/{uid}` | the owner + CMS staff | `uid, email, name, code, decoration, ornamentKey, season, status, createdAt, expiresAt` (+ `redeemedAt`, `redeemedBy` set by staff) |
 
 **One code per Gmail is enforced by the security rules, not only by the UI.** The promo document id is
 the Google account's uid and can only be *created*, never overwritten. A tree append is accepted only
 in the same write that creates that promo document. The rules live in
-`Madara-CMS/firestore.rules` and were tested in the Firestore emulator (33 cases, all passing).
+`Madara-CMS/firestore.rules` and were tested in the Firestore emulator (53 cases, all passing).
+
+## On/off switch (CMS → Promos)
+
+The whole section is controlled by `xmas_tree/2026.enabled`, set with the switch at the top of the CMS
+**Promos** page.
+
+- **ON:** the section shows on the homepage (still only between 1 Dec and 7 Jan, Sri Lanka time).
+- **OFF, missing, or unreadable:** the section is not rendered at all, and its code is not downloaded.
+- The security rules also refuse new decorations and new promo codes while it is OFF. Codes already
+  issued stay valid and can still be redeemed.
+- Visitors pick up a change on their next page load.
+- The website's check is the same single read that loads the decorations, so it adds no extra cost.
 
 ## Go-live checklist (in this order)
 
@@ -40,6 +52,7 @@ in the same write that creates that promo document. The rules live in
    `madararestaurant.com` and `www.madararestaurant.com` (and any Vercel preview domain you test on)
    are listed.
 4. Deploy the website and the CMS.
+5. **Turn the switch ON** in CMS → Promos. It starts OFF, so nothing shows until staff turn it on.
 
 Until step 1 is done the section still renders, but shows "0 decorations" (Firestore refuses the
 read with a 403 that the page handles).

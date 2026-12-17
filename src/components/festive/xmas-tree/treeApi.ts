@@ -22,6 +22,7 @@ import {
   writeBatch,
 } from "firebase/firestore/lite";
 import { app, db } from "@/lib/firebase";
+import { initialTreeDoc, readTreeDoc } from "./treeFlag";
 import {
   XMAS_PROMO_EXPIRES_AT,
   XMAS_SEASON,
@@ -82,10 +83,11 @@ export function signOutUser(): Promise<void> {
   return signOut(auth);
 }
 
+let usedInitial = false;
 export async function loadTree(): Promise<TreeOrnament[]> {
-  const snap = await getDoc(doc(db, "xmas_tree", XMAS_SEASON));
-  const list = snap.exists() ? (snap.data().ornaments as TreeOrnament[] | undefined) : undefined;
-  return Array.isArray(list) ? list : [];
+  const d = usedInitial ? await readTreeDoc() : await initialTreeDoc();
+  usedInitial = true;
+  return d.ornaments;
 }
 
 function promoFromData(d: Record<string, unknown>): XmasPromo {
