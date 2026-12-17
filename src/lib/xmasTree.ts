@@ -29,13 +29,15 @@ export const XMAS_PROMO_OFFER = {
 
 export const XMAS_PROMO_TERMS = {
   en: [
-    "Valid on 24 December 2026 only, for food purchased when you visit our store.",
+    "Valid on 24 December 2026 only, for food purchased when you visit our store and pay in cash.",
+    "Cash payments only. Not valid for card or online payments.",
     "Show this code at the counter before you pay.",
     "One code per Google account. Cannot be exchanged for cash.",
     "Expires 25 December 2026, 00:01.",
   ],
   si: [
-    "2026 දෙසැම්බර් 24 දින පමණක්, අපගේ අවන්හලට පැමිණ මිලදී ගන්නා ආහාර සඳහා වලංගුයි.",
+    "2026 දෙසැම්බර් 24 දින පමණක්, අපගේ අවන්හලට පැමිණ මුදලින් ගෙවා මිලදී ගන්නා ආහාර සඳහා වලංගුයි.",
+    "මුදලින් ගෙවීම් සඳහා පමණි. කාඩ්පත් හෝ ඔන්ලයින් ගෙවීම් සඳහා වලංගු නොවේ.",
     "මුදල් ගෙවීමට පෙර කවුන්ටරයේදී මෙම කේතය පෙන්වන්න.",
     "එක් Google ගිණුමකට එක් කේතයක් පමණි. මුදල් සඳහා හුවමාරු කළ නොහැක.",
     "2026 දෙසැම්බර් 25, 00:01 ට කල් ඉකුත් වේ.",
