@@ -486,7 +486,7 @@ function TreeSectionInner() {
                 </div>
               </div>
             )}
-            <div className="absolute top-3 left-3 rounded-full bg-white/10 text-white text-xs font-semibold px-3 py-1.5 backdrop-blur-0 ring-1 ring-white/15">
+            <div className="absolute top-3 left-3 rounded-full bg-slate-900/60 text-white text-xs font-semibold px-3 py-1.5 ring-1 ring-white/20 shadow-lg shadow-black/20">
               <Sparkles className="inline w-3.5 h-3.5 mr-1 -mt-0.5 text-amber-300" aria-hidden />
               {count} {count === 1 && lang === "en" ? "decoration so far" : t(T.count)}
             </div>

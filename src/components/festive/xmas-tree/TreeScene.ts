@@ -915,6 +915,7 @@ export class TreeScene {
     c.addEventListener("pointerdown", this.onDown);
     window.addEventListener("pointermove", this.onMove);
     window.addEventListener("pointerup", this.onUp);
+    window.addEventListener("pointercancel", this.onLeave);
     c.addEventListener("pointerleave", this.onLeave);
   }
 
@@ -950,13 +951,13 @@ export class TreeScene {
 
   private frame = (now: number) => {
     if (!this.running) return;
-    const dt = Math.min(0.05, (now - this.lastT) / 1000);
+    const dt = Math.min(0.1, (now - this.lastT) / 1000);
     this.lastT = now;
     this.time += dt;
 
     const animate = !this.opts.reducedMotion;
-    if (animate && !this.dragging && !this.candidate && !this.placing && now - this.idleSince > 2500) {
-      this.tree.rotation.y += dt * 0.18;
+    if (animate && !this.dragging && !this.candidate && !this.placing && now - this.idleSince > 1500) {
+      this.tree.rotation.y += dt * 0.35; // about one turn every 18 s
     }
 
     if (animate) {
@@ -992,6 +993,7 @@ export class TreeScene {
     c.removeEventListener("pointerdown", this.onDown);
     window.removeEventListener("pointermove", this.onMove);
     window.removeEventListener("pointerup", this.onUp);
+    window.removeEventListener("pointercancel", this.onLeave);
     c.removeEventListener("pointerleave", this.onLeave);
 
     const geos = new Set<BufferGeometry>();

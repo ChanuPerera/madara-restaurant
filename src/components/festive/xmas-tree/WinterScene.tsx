@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 /**
  * Full-width winter night backdrop for the Christmas tree section:
  * starry sky, aurora, moon, snowy mountains, a pine forest, a glowing cabin
@@ -63,14 +67,44 @@ export default function WinterScene() {
 
 /**
  * Mountains, forest, cabin and snowfield. Rendered inside the tree stage and
- * stretched to the full screen width, so the tree always stands on the snow;
+ * stretched to the section's full width, so the tree always stands on the snow;
  * the snow then continues down to the end of the section.
  */
 export function WinterLand() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // The stage sits in one grid column, so line the landscape up with the
+  // whole section (edge to edge) instead of with the column.
+  useEffect(() => {
+    const el = ref.current;
+    const host = el?.parentElement;
+    const section = el?.closest("section");
+    if (!el || !host || !section) return;
+    const fit = () => {
+      const s = section.getBoundingClientRect();
+      const h = host.getBoundingClientRect();
+      el.style.left = `${s.left - h.left}px`;
+      el.style.width = `${s.width}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(section);
+    ro.observe(host);
+    window.addEventListener("resize", fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+  }, []);
+
   return (
-    <div aria-hidden className="pointer-events-none absolute left-1/2 bottom-0 h-[62%] lg:h-[82%] w-screen -translate-x-1/2">
+    <div
+      ref={ref}
+      aria-hidden
+      className="pointer-events-none absolute left-0 w-full bottom-0 h-[62%] lg:h-[82%]"
+    >
         <svg
-          className="absolute inset-x-0 bottom-0 h-full w-full"
+          className="absolute inset-x-0 bottom-0 w-full min-h-full aspect-[1440/520]"
           viewBox="0 280 1440 520"
           preserveAspectRatio="xMidYMax slice"
         >
