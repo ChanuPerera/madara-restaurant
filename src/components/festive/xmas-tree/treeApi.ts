@@ -21,6 +21,7 @@ import {
   Timestamp,
   writeBatch,
 } from "firebase/firestore/lite";
+import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
 import { app, db } from "@/lib/firebase";
 import { initialTreeDoc, readTreeDoc } from "./treeFlag";
 import {
@@ -33,6 +34,23 @@ import {
   type TreeOrnament,
   type XmasPromo,
 } from "@/lib/xmasTree";
+
+// Firebase App Check: Google sign-in and promo writes must come from this website in a real
+// browser (reCAPTCHA v3, invisible), not from a script. Loaded only with the tree, so the rest of
+// the site doesn't download reCAPTCHA. Turned on by NEXT_PUBLIC_RECAPTCHA_SITE_KEY; see
+// docs/security.md for the Firebase console steps (register the key, watch metrics, then enforce).
+const APP_CHECK_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "";
+if (APP_CHECK_SITE_KEY && process.env.FIREBASE_EMULATORS !== "1") {
+  if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+    // Prints a debug token in the console; register it in Firebase → App Check to test locally.
+    (self as unknown as Record<string, unknown>).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+  }
+  try {
+    initializeAppCheck(app, { provider: new ReCaptchaV3Provider(APP_CHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+  } catch {
+    /* already initialised (hot reload) */
+  }
+}
 
 const auth = getAuth(app);
 
