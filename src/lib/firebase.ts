@@ -18,6 +18,8 @@ const firebaseConfig = {
   projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "madara-40289",
   storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "madara-40289.firebasestorage.app",
   messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "234358327780",
+  // Needed by App Check (same registered web app as the CMS).
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:234358327780:web:cadcf1edfb428b9d16dff1",
 };
 
 let app: FirebaseApp;

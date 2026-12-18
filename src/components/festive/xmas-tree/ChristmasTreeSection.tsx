@@ -50,6 +50,11 @@ const T = {
   },
   google: { en: "Continue with Google", si: "Google සමඟ ඉදිරියට" },
   oncePer: { en: "One decoration and one code per Google account.", si: "එක් Google ගිණුමකට එක් සැරසිල්ලක් සහ එක් කේතයක්." },
+  // Required when the reCAPTCHA badge is hidden (globals.css).
+  recaptcha: {
+    en: "Protected by reCAPTCHA. Google's Privacy Policy and Terms apply.",
+    si: "reCAPTCHA මගින් ආරක්ෂිතයි. Google හි රහස්‍යතා ප්‍රතිපත්තිය සහ නියම අදාළ වේ.",
+  },
   hello: { en: "Hi", si: "ආයුබෝවන්" },
   pick: { en: "Pick your decoration", si: "ඔබේ සැරසිල්ල තෝරන්න" },
   onTree: { en: "On the tree", si: "ගසේ එල්ලන්න" },
@@ -651,6 +656,13 @@ function TreeSectionInner() {
                     {t(T.google)}
                   </button>
                   <p className="mt-2 text-center text-xs text-stone-500">{t(T.oncePer)}</p>
+                  {process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY && (
+                    <p className="mt-1 text-center text-[10px] text-stone-400">
+                      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                        {t(T.recaptcha)}
+                      </a>
+                    </p>
+                  )}
                 </div>
               </div>
             )}

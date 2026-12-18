@@ -549,3 +549,9 @@ html.festive .festive-foil {
 @media (prefers-reduced-motion: reduce) {
   .winter-aurora, .winter-twinkle, .winter-window { animation: none; }
 }
+
+/* reCAPTCHA v3 (App Check) badge: hidden because it sits on top of the floating buttons.
+   Google allows this when the attribution text is shown (the tree's sign-in card does). */
+.grecaptcha-badge {
+  visibility: hidden;
+}
