@@ -237,6 +237,25 @@ function TreeSectionInner() {
   const t = (k: { en: string; si: string }) => k[lang];
 
   const sectionRef = useRef<HTMLElement>(null);
+
+  // Shareable link: madararestaurant.com/#christmas-tree. The section mounts after
+  // the page loads, so the browser's own jump to the #hash misses it; scroll here
+  // once it exists, and again after late layout shifts above it (images, fonts).
+  useEffect(() => {
+    if (window.location.hash !== "#christmas-tree") return;
+    const go = () =>
+      sectionRef.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+    let cancelled = false;
+    const stop = () => (cancelled = true);
+    window.addEventListener("wheel", stop, { once: true, passive: true });
+    window.addEventListener("touchstart", stop, { once: true, passive: true });
+    const timers = [80, 700, 1600].map((ms) => window.setTimeout(() => !cancelled && go(), ms));
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+    };
+  }, []);
   const stageRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<TreeSceneType | null>(null);
   const apiRef = useRef<Api | null>(null);
