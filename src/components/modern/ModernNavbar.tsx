@@ -8,6 +8,8 @@ import { useLanguage } from "@/context/LanguageContext";
 import { RESTAURANT_INFO } from "@/data/restaurantData";
 import OrLogo from "@/assets/orlogo-01.png";
 import SantaHat from "@/components/festive/SantaHat";
+import { festiveNow, getFestiveState } from "@/lib/festive";
+import { XMAS_PROMO_EXPIRES_AT } from "@/lib/xmasTree";
 import {
   Phone,
   MessageCircle,
@@ -17,7 +19,8 @@ import {
   User,
 } from "lucide-react";
 
-export default function ModernNavbar() {
+/** `solid`: always use the white bar (for pages whose hero is dark). */
+export default function ModernNavbar({ solid = false }: { solid?: boolean } = {}) {
   const { language, setLanguage } = useLanguage();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -31,7 +34,14 @@ export default function ModernNavbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
+  // Christmas offer link: only during the festive season and until the codes expire.
+  const [showXmas, setShowXmas] = useState(false);
+  useEffect(() => {
+    setShowXmas(getFestiveState().active && festiveNow() < XMAS_PROMO_EXPIRES_AT);
+  }, []);
+
+  const navLinks: { href: string; labelEn: string; labelSi: string; isCareer?: boolean; isXmas?: boolean }[] = [
+    ...(showXmas ? [{ href: "/christmas/", labelEn: "Christmas Offer", labelSi: "නත්තල් දීමනාව", isXmas: true }] : []),
     { href: "/menu/", labelEn: "Menu", labelSi: "මෙනුව" },
     { href: "/catering/", labelEn: "Catering Menu", labelSi: "කේටරින් මෙනුව" },
     { href: "/careers/", labelEn: "Careers", labelSi: "රැකියා", isCareer: true },
@@ -59,7 +69,7 @@ export default function ModernNavbar() {
         className={`max-w-7xl mx-auto rounded-2xl transition-all duration-300 ${
           mobileMenuOpen
             ? "bg-white shadow-xl border border-stone-200 py-2.5 px-4 sm:px-6 text-stone-900"
-            : scrolled
+            : scrolled || solid
               ? "bg-white/90 backdrop-blur-md shadow-md border border-stone-200/80 py-2 px-4 sm:px-6 text-stone-900"
               : "bg-transparent border border-transparent py-2.5 px-4 sm:px-6 text-stone-900 shadow-none"
         }`}
@@ -90,6 +100,17 @@ export default function ModernNavbar() {
           <nav className="hidden lg:flex items-center gap-6">
             {navLinks.map((link) => {
               const active = isActive(link.href);
+              if (link.isXmas) {
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="text-xs font-extrabold uppercase tracking-wider text-red-700 hover:text-[#f37b20] transition-colors"
+                  >
+                    {language === "si" ? link.labelSi : link.labelEn}
+                  </Link>
+                );
+              }
               if (link.isCareer) {
                 return (
                   <Link

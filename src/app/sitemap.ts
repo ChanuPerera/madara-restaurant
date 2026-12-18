@@ -39,6 +39,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.95,
     },
     {
+      // Seasonal: remove after the Christmas offer (or redirect /christmas/ to /).
+      url: `${baseUrl}/christmas/`,
+      lastModified: new Date("2026-12-18"),
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/careers/`,
       lastModified: now,
       changeFrequency: "weekly",
