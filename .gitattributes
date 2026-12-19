@@ -1,0 +1,4 @@
+# Software factory scripts run under bash/python shebangs: keep LF even on Windows checkouts.
+factory/** text eol=lf
+.claude/** text eol=lf
+*.sh text eol=lf

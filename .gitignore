@@ -27,3 +27,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# software factory (runtime state + per-job worktrees)
+/factory/jobs/
+/.worktrees/
+__pycache__/
