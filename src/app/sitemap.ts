@@ -1,6 +1,10 @@
 import type { MetadataRoute } from "next";
-import { MENU_ITEMS, CATERING_PACKAGES } from "@/data/restaurantData";
-import { fetchMenuItemsFromFirebase } from "@/services/menuData";
+import {
+  CATERING_EVENT_PAGES,
+  DISH_GROUPS,
+  cateringEventPath,
+  dishGroupPath,
+} from "@/data/seoPages";
 
 export const dynamic = "force-static";
 
@@ -12,9 +16,9 @@ export const dynamic = "force-static";
  * so Google learns the lastmod values are meaningless and stops using them to decide
  * what to recrawl (slowing down indexing of new/changed pages).
  */
-const CONTENT_LAST_UPDATED = new Date("2026-12-11");
+const CONTENT_LAST_UPDATED = new Date("2026-12-19");
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://madararestaurant.com";
   const now = CONTENT_LAST_UPDATED;
 
@@ -59,26 +63,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Collect all unique dish & package IDs (Firebase live + static fallback)
-  const allIds = new Set<string>();
-  MENU_ITEMS.forEach((item) => allIds.add(item.id));
-  CATERING_PACKAGES.forEach((pkg) => allIds.add(pkg.id));
+  // Dish-family and catering-event hubs. Per-item pages (/menu/<id>/) are deliberately
+  // left out: they are `noindex` (see src/data/seoPages.ts for why).
+  const hubRoutes: MetadataRoute.Sitemap = [
+    ...DISH_GROUPS.map((g) => ({
+      url: `${baseUrl}${dishGroupPath(g)}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    })),
+    ...CATERING_EVENT_PAGES.map((p) => ({
+      url: `${baseUrl}${cateringEventPath(p)}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+  ];
 
-  try {
-    const liveItems = await fetchMenuItemsFromFirebase(true);
-    if (liveItems && liveItems.length > 0) {
-      liveItems.forEach((item) => allIds.add(item.id));
-    }
-  } catch (err) {
-    console.warn("Sitemap: using static menu IDs fallback:", err);
-  }
-
-  const dynamicRoutes: MetadataRoute.Sitemap = Array.from(allIds).map((id) => ({
-    url: `${baseUrl}/menu/${id}/`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.75,
-  }));
-
-  return [...staticRoutes, ...dynamicRoutes];
+  return [...staticRoutes, ...hubRoutes];
 }

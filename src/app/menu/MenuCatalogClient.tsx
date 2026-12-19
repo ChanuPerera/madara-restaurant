@@ -12,6 +12,7 @@ import { useMenuItems, MENU_FALLBACK_IMAGE } from "@/services/menuService";
 import { useLanguage } from "@/context/LanguageContext";
 import ModernNavbar from "@/components/modern/ModernNavbar";
 import ModernFooter from "@/components/modern/ModernFooter";
+import { DISH_GROUPS, dishGroupPath } from "@/data/seoPages";
 import MobileActionDock from "@/components/MobileActionDock";
 import { 
   Search, 
@@ -255,6 +256,15 @@ export default function MenuCatalogClient() {
               ? "හෝමාගම මදාරා ආපනශාලාවේ ප්‍රණීත බත්, කොත්තු, අතුරු පස සහ විශේෂ කෑම වර්ග."
               : "Delicious freshly cooked Rice, Kottu, Side Dishes & Special Items at Madara Restaurant Homagama."}
           </p>
+
+          {/* Crawlable links to the dish-family hub pages */}
+          <nav aria-label="Dish categories" className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs sm:text-sm">
+            {DISH_GROUPS.map((g) => (
+              <Link key={g.slug} href={dishGroupPath(g)} className="font-semibold text-amber-700 hover:underline">
+                {language === "si" ? g.labelSi : g.label}
+              </Link>
+            ))}
+          </nav>
 
           {/* Search Bar */}
           <div className="mt-6 max-w-lg mx-auto relative">

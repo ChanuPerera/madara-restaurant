@@ -8,6 +8,7 @@ import CateringMenuBook from "@/components/modern/CateringMenuBook";
 import OrLogo from "@/assets/orlogo-01.png";
 import { RESTAURANT_INFO, CATERING_PACKAGES, CATERING_CATEGORIES } from "@/data/restaurantData";
 import { useLanguage } from "@/context/LanguageContext";
+import { CATERING_EVENT_PAGES, cateringEventPath } from "@/data/seoPages";
 import { 
   BookOpen,
   Sparkles, 
@@ -168,6 +169,19 @@ export default function ModernCateringView() {
               ? "සැබෑ පොතක පිටු පෙරලනවා වගේම, අපගේ සියලුම කේටරින් පැකේජ, මිල ගණන් සහ විශේෂාංග පිටුවෙන් පිටුව පෙරළමින් පහසුවෙන් අධ්‍යයනය කරන්න."
               : "Turn pages just like a physical gourmet menu book to explore our full package selections, itemized curries, and live stations."}
           </p>
+
+          {/* Crawlable links to the catering-event hub pages */}
+          <nav aria-label="Catering by event" className="flex flex-wrap justify-center gap-2 pt-2">
+            {CATERING_EVENT_PAGES.map((p) => (
+              <Link
+                key={p.slug}
+                href={cateringEventPath(p)}
+                className="px-3.5 py-1.5 rounded-xl border border-amber-300 bg-white text-xs font-bold text-amber-800 hover:bg-amber-50 transition-colors"
+              >
+                {language === "si" ? p.labelSi : p.label}
+              </Link>
+            ))}
+          </nav>
         </div>
 
         {/* 3D Interactive Flipbook */}

@@ -91,7 +91,14 @@ function CateringContent({ pkg }: { pkg: CateringPackageDetail }) {
   );
 }
 
-export default function ProductSeoContent({ product }: { product: UnifiedProduct }) {
+export default function ProductSeoContent({
+  product,
+  hubLink,
+}: {
+  product: UnifiedProduct;
+  /** The indexable hub page this item belongs to, e.g. /menu/kottu/. */
+  hubLink?: { name: string; href: string } | null;
+}) {
   const isRest = product.kind === "restaurant";
   const name = isRest
     ? (product.data as MenuItem).name
@@ -141,6 +148,15 @@ export default function ProductSeoContent({ product }: { product: UnifiedProduct
       <p className="mb-3">
         Open daily, 7:00 AM to 10:00 PM. Closed on full moon Poya days.
       </p>
+      {hubLink && (
+        <p className="mb-3">
+          Compare every option and price on our{" "}
+          <Link href={hubLink.href} className="underline font-semibold">
+            {hubLink.name}
+          </Link>{" "}
+          page.
+        </p>
+      )}
       <p>
         See the full{" "}
         <Link href="/menu/" className="underline">

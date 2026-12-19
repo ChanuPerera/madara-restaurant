@@ -7,6 +7,7 @@ import Catering3DCarousel from "@/components/Catering3DCarousel";
 import ModernCateringGrid from "@/components/modern/ModernCateringGrid";
 import ModernMenuSection from "@/components/modern/ModernMenuSection";
 import ModernFooter from "@/components/modern/ModernFooter";
+import HomeExploreSection from "@/components/modern/HomeExploreSection";
 import MobileActionDock from "@/components/MobileActionDock";
 import ChristmasTreeSection from "@/components/festive/xmas-tree/ChristmasTreeGate";
 
@@ -36,6 +37,9 @@ export default function ModernThemeHome() {
 
       {/* Culinary Highlights & Menu Explorer */}
       <ModernMenuSection />
+
+      {/* Location copy + links to every dish & catering hub page (SEO internal linking) */}
+      <HomeExploreSection />
 
       {/* Clean Minimal Footer */}
       <ModernFooter />

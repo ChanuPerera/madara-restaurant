@@ -145,6 +145,11 @@ export default function RootLayout({
         email: RESTAURANT_INFO.email,
         url: "https://madararestaurant.com/",
         menu: "https://madararestaurant.com/menu/",
+        hasMenu: "https://madararestaurant.com/menu/",
+        hasMap: RESTAURANT_INFO.googleMapsUrl,
+        // Profiles that confirm this is the same business. Add the Google Business Profile
+        // URL here once it is verified (Maps → Share → copy link).
+        sameAs: Object.values(RESTAURANT_INFO.socialLinks),
         servesCuisine: [
           "Sri Lankan",
           "Asian Fusion",
