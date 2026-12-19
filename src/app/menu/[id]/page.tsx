@@ -19,6 +19,16 @@ import {
 import { getDishFallbackImage, MENU_FALLBACK_IMAGE } from "@/utils/menuUtils";
 import ProductDetailClient from "./ProductDetailClient";
 import ProductSeoContent from "./ProductSeoContent";
+import DishGroupPage, { dishGroupJsonLd } from "./DishGroupPage";
+import {
+  DISH_GROUPS,
+  SITE_URL,
+  dishGroupPath,
+  getDishGroup,
+  getDishGroupForItem,
+  getCateringEventPageForCategory,
+  cateringEventPath,
+} from "@/data/seoPages";
 
 // Short, search-friendly labels for <title> (category display names are too long for SERPs).
 const CATERING_SEARCH_LABELS: Record<string, string> = {
@@ -57,7 +67,17 @@ export async function generateStaticParams() {
   const cateringIds = CATERING_PACKAGES.map((pkg) => pkg.id);
   cateringIds.forEach((id) => menuIdsSet.add(id));
 
+  // 4. Dish-family hub pages (/menu/kottu/ etc.). A hub slug wins over an item id.
+  DISH_GROUPS.forEach((g) => menuIdsSet.add(g.slug));
+
   return Array.from(menuIdsSet).map((id) => ({ id }));
+}
+
+async function itemsForGroup(slug: string) {
+  const group = getDishGroup(slug);
+  if (!group) return null;
+  const items = (await fetchMenuItemsFromFirebase()).filter(group.matches);
+  return { group, items };
 }
 
 // Dynamic SEO Metadata Generation using Firebase actual item data
@@ -65,6 +85,31 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { id } = await params;
+
+  const hub = await itemsForGroup(id);
+  if (hub) {
+    const url = `${SITE_URL}${dishGroupPath(hub.group)}`;
+    return {
+      title: hub.group.title,
+      description: hub.group.description,
+      keywords: hub.group.keywords,
+      alternates: { canonical: url },
+      openGraph: {
+        title: `${hub.group.title} | Madara Restaurant`,
+        description: hub.group.description,
+        url,
+        siteName: "Madara Restaurant & Catering",
+        locale: "en_LK",
+        type: "website",
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${hub.group.title} | Madara Restaurant`,
+        description: hub.group.description,
+      },
+    };
+  }
+
   const product = await getProductByIdFromSources(id);
 
   if (!product) {
@@ -126,6 +171,10 @@ export async function generateMetadata({
     alternates: {
       canonical: `https://madararestaurant.com/menu/${id}/`,
     },
+    // Item pages stay for customers (portion picker, WhatsApp order, share links) but are
+    // kept out of Google's index: the dish-family and catering-event hubs rank instead.
+    // "follow" keeps the links to those hubs counting.
+    robots: { index: false, follow: true },
     openGraph: {
       title: ogTitle,
       description: seoDescription,
@@ -153,6 +202,22 @@ export async function generateMetadata({
 
 export default async function ProductDetailPage({ params }: PageProps) {
   const { id } = await params;
+
+  const hub = await itemsForGroup(id);
+  if (hub) {
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(dishGroupJsonLd(hub.group, hub.items)),
+          }}
+        />
+        <DishGroupPage group={hub.group} items={hub.items} />
+      </>
+    );
+  }
+
   const product = await getProductByIdFromSources(id);
 
   if (!product) {
@@ -186,6 +251,16 @@ export default async function ProductDetailPage({ params }: PageProps) {
     if (cat) imageUrl = cat.image;
   }
 
+  // The indexable hub page this item belongs to (/menu/kottu/, /catering/dane/, ...).
+  const hubLink = (() => {
+    if (isRest) {
+      const g = getDishGroupForItem(item as MenuItem);
+      return g ? { name: g.h1, href: dishGroupPath(g) } : null;
+    }
+    const e = getCateringEventPageForCategory((item as CateringPackageDetail).categoryId);
+    return e ? { name: e.h1, href: cateringEventPath(e) } : null;
+  })();
+
   // Schema.org JSON-LD Structured Data with BreadcrumbList
   const jsonLdGraph = {
     "@context": "https://schema.org",
@@ -207,9 +282,19 @@ export default async function ProductDetailPage({ params }: PageProps) {
               ? "https://madararestaurant.com/menu/"
               : "https://madararestaurant.com/catering/",
           },
+          ...(hubLink
+            ? [
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: hubLink.name,
+                  item: `${SITE_URL}${hubLink.href}`,
+                },
+              ]
+            : []),
           {
             "@type": "ListItem",
-            position: 3,
+            position: hubLink ? 4 : 3,
             name: title,
             item: `https://madararestaurant.com/menu/${id}/`,
           },
@@ -275,7 +360,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
         product={product}
         relatedProducts={relatedProducts}
       >
-        <ProductSeoContent product={product} />
+        <ProductSeoContent product={product} hubLink={hubLink} />
       </ProductDetailClient>
     </>
   );

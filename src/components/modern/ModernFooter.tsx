@@ -7,6 +7,12 @@ import OrLogo from "@/assets/orlogo-01.png";
 import { useLanguage } from "@/context/LanguageContext";
 import { RESTAURANT_INFO } from "@/data/restaurantData";
 import SitemapDrawer from "@/components/SitemapDrawer";
+import {
+  CATERING_EVENT_PAGES,
+  DISH_GROUPS,
+  cateringEventPath,
+  dishGroupPath,
+} from "@/data/seoPages";
 import { 
   Phone, 
   MapPin, 
@@ -131,7 +137,7 @@ export default function ModernFooter() {
             </h4>
             <div className="flex items-start gap-2 text-xs text-stone-400">
               <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
-              <span>{RESTAURANT_INFO.address}, Homagama, Sri Lanka</span>
+              <span>{RESTAURANT_INFO.address}</span>
             </div>
 
             <div className="pt-2">
@@ -148,6 +154,41 @@ export default function ModernFooter() {
           </div>
 
         </div>
+
+        {/* Site-wide links to the indexable dish & catering hub pages */}
+        <nav
+          aria-label={language === "si" ? "මෙනු සහ කේටරින්" : "Menu and catering"}
+          className="py-8 border-b border-stone-800 grid sm:grid-cols-2 gap-6 text-xs"
+        >
+          <div>
+            <h4 className="text-xs font-bold text-white uppercase tracking-widest mb-3">
+              {language === "si" ? "ආපනශාලා මෙනුව" : "Popular Dishes in Homagama"}
+            </h4>
+            <ul className="flex flex-wrap gap-x-4 gap-y-2">
+              {DISH_GROUPS.map((g) => (
+                <li key={g.slug}>
+                  <Link href={dishGroupPath(g)} className="hover:text-amber-400 transition-colors">
+                    {language === "si" ? g.labelSi : g.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-xs font-bold text-white uppercase tracking-widest mb-3">
+              {language === "si" ? "කේටරින් සේවා" : "Catering in Homagama"}
+            </h4>
+            <ul className="flex flex-wrap gap-x-4 gap-y-2">
+              {CATERING_EVENT_PAGES.map((p) => (
+                <li key={p.slug}>
+                  <Link href={cateringEventPath(p)} className="hover:text-amber-400 transition-colors">
+                    {language === "si" ? p.labelSi : p.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">

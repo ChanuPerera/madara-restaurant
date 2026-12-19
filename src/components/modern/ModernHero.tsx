@@ -177,6 +177,12 @@ export default function ModernHero() {
                     <span className="text-amber-600 festive-foil">CATERING</span>
                   </>
                 )}
+                {/* Part of the H1 on purpose: says what and where for "homagama restaurant". */}
+                <span className="block mt-3 text-xs sm:text-sm font-sans font-bold normal-case tracking-[0.2em] text-stone-500 leading-snug">
+                  {language === "si"
+                    ? "ආපනශාලාව · හෝමාගම, අතුරුගිරිය පාර"
+                    : "Restaurant in Homagama · Athurugiriya Road"}
+                </span>
               </h1>
             </div>
 
